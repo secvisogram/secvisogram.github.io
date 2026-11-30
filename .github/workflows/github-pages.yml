@@ -65,12 +65,11 @@ jobs:
       - name: Remove .git directory to allow further process
         if: ${{ env.RUN_NEEDED == 'true' }}
         run: rm -rf build/.git
-      # TODO(csaf-action#canonical_url_prefix): the script rewrites self-referencing URLs;
-      # remove the rewrite once csaf-action supports canonical_url_prefix (see csaf-files README).
       - name: Merge CSAF trusted-provider output into the site
         if: ${{ env.RUN_NEEDED == 'true' }}
         run: |
-          bash scripts/merge-provider-output.sh build provider
+          mkdir -p build/.well-known
+          rsync -a --delete provider/.well-known/csaf/ build/.well-known/csaf/
           git -C provider rev-parse HEAD > build/PROVIDER_COMMITHASH
       - name: Deploy to GitHub Pages
         if: ${{ env.RUN_NEEDED == 'true' }}
