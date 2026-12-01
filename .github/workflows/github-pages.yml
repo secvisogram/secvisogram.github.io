@@ -47,17 +47,17 @@ jobs:
           fi
       - name: Checkout current repo
         if: ${{ env.RUN_NEEDED == 'true' }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Checkout built GitHub Pages from Secvisogram repo
         if: ${{ env.RUN_NEEDED == 'true' }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: secvisogram/secvisogram
           ref: gh-pages
           path: build
       - name: Checkout latest CSAF trusted-provider output from csaf-files repo
         if: ${{ env.RUN_NEEDED == 'true' }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: secvisogram/csaf-files
           ref: gh-pages
