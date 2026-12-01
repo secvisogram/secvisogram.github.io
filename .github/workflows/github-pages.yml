@@ -73,7 +73,7 @@ jobs:
           git -C provider rev-parse HEAD > build/PROVIDER_COMMITHASH
       - name: Deploy to GitHub Pages
         if: ${{ env.RUN_NEEDED == 'true' }}
-        uses: crazy-max/ghaction-github-pages@v4
+        uses: crazy-max/ghaction-github-pages@v5
         with:
           repo: secvisogram/secvisogram.github.io
           target_branch: gh-pages
