@@ -1,0 +1,4 @@
+2026/csaf-validator-lib-2026-0001.json
+2026/csaf-validator-lib-2026-0002.json
+2026/csaf-validator-service-2026-0001.json
+2026/secvisogram-2026-0001.json
